@@ -1,0 +1,242 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Panel Admin{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+
+    <!-- HEADER -->
+    <div class="text-center mb-5">
+        <h1 class="fw-bold">Admin</h1>
+        <p class="text-muted">Gestion complète du site</p>
+    </div>
+
+    <!-- ACCORDION GLOBAL -->
+    <div class="accordion" id="adminAccordion">
+
+        <!-- ================= CATEGORIES ================= -->
+        <div class="accordion-item shadow-sm mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseCategory">
+                    Gestion des catégories
+                </button>
+            </h2>
+
+            <div id="collapseCategory" class="accordion-collapse collapse show" data-bs-parent="#adminAccordion">
+                <div class="accordion-body">
+
+                    <div class="card border-0">
+                        <div class="card-body">
+
+                            {{ form_start(categoryForm) }}
+
+                            <div class="mb-4">
+                                {{ form_label(categoryForm.name, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                                {{ form_widget(categoryForm.name, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(categoryForm.name) }}
+                            </div>
+
+                            <div class="mb-4">
+                                {{ form_label(categoryForm.description, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                                {{ form_widget(categoryForm.description, {'attr': {'class': 'form-control', 'rows': 4}}) }}
+                                {{ form_errors(categoryForm.description) }}
+                            </div>
+
+                            <button class="btn btn-primary w-100">
+                                Créer la catégorie
+                            </button>
+
+                            {{ form_end(categoryForm) }}
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= POSTS ================= -->
+        <div class="accordion-item shadow-sm mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapsePost">
+                    Création de post
+                </button>
+            </h2>
+
+            <div id="collapsePost" class="accordion-collapse collapse" data-bs-parent="#adminAccordion">
+                <div class="accordion-body">
+
+                    <div class="card border-0">
+                        <div class="card-body">
+
+                            {{ form_start(postForm) }}
+
+                            <div class="mb-3">
+                                {{ form_label(postForm.title, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                                {{ form_widget(postForm.title, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(postForm.title) }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form_label(postForm.content, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                                {{ form_widget(postForm.content, {'attr': {'class': 'form-control', 'rows': 6}}) }}
+                                {{ form_errors(postForm.content) }}
+                            </div>
+
+                            <div class="mb-3">
+                                {{ form_label(postForm.category, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                                {{ form_widget(postForm.category, {'attr': {'class': 'form-select'}}) }}
+                                {{ form_errors(postForm.category) }}
+                            </div>
+
+                            <div class="mb-4">
+                                {{ form_label(postForm.picture, null, {'label_attr': {'class': 'form-label fw-semibold'}}) }}
+                                {{ form_widget(postForm.picture, {'attr': {'class': 'form-control'}}) }}
+                                {{ form_errors(postForm.picture) }}
+                            </div>
+
+                            <button class="btn btn-success w-100">
+                                Publier le post
+                            </button>
+
+                            {{ form_end(postForm) }}
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= COMMENTAIRES ================= -->
+        <div class="accordion-item shadow-sm mb-3">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseComments">
+                    Commentaires en attente
+                </button>
+            </h2>
+
+            <div id="collapseComments" class="accordion-collapse collapse" data-bs-parent="#adminAccordion">
+                <div class="accordion-body">
+
+                    {% if pendingComments is empty %}
+                        <p class="text-muted text-center">Aucun commentaire à valider 🎉</p>
+                    {% else %}
+                        <div class="list-group">
+
+                            {% for c in pendingComments %}
+                                <div class="list-group-item p-3">
+
+                                    <div class="d-flex justify-content-between align-items-start">
+
+                                        <div>
+                                            <small class="text-muted">
+                                                Post #{{ c.post.id }} —
+                                                {{ c.user ? c.user.email : 'Anonyme' }}
+                                            </small>
+
+                                            <p class="mt-2 mb-0">
+                                                {{ c.content|nl2br }}
+                                            </p>
+                                        </div>
+
+                                        <div class="d-flex gap-2">
+                                            <form method="post" action="{{ path('app_admin_comments_approve', {id: c.id}) }}">
+                                                <button class="btn btn-success btn-sm">Valider</button>
+                                            </form>
+
+                                            <form method="post" action="{{ path('app_admin_comments_reject', {id: c.id}) }}">
+                                                <button class="btn btn-danger btn-sm">Refuser</button>
+                                            </form>
+                                        </div>
+
+                                    </div>
+
+                                </div>
+                            {% endfor %}
+
+                        </div>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+
+
+        <!-- ================= UTILISATEURS ================= -->
+        <div class="accordion-item shadow-sm">
+            <h2 class="accordion-header">
+                <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#collapseUsers">
+                    Gestion des utilisateurs
+                </button>
+            </h2>
+
+            <div id="collapseUsers" class="accordion-collapse collapse" data-bs-parent="#adminAccordion">
+                <div class="accordion-body">
+
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+
+                            <thead class="table-dark">
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Email</th>
+                                    <th>Nom</th>
+                                    <th>Rôles</th>
+                                    <th>Créé le</th>
+                                    <th>Actif</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                            {% for user in users %}
+                                <tr>
+                                    <td>{{ user.id }}</td>
+                                    <td>{{ user.email }}</td>
+                                    <td>{{ user.firstName }} {{ user.lastName }}</td>
+                                    <td>{{ user.roles|join(', ') }}</td>
+                                    <td>{{ user.createdAt ? user.createdAt|date('Y-m-d H:i') : '' }}</td>
+                                    <td>
+                                        {% if user.isActive %}
+                                            <span class="badge bg-success">Oui</span>
+                                        {% else %}
+                                            <span class="badge bg-danger">Non</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+    <div class="d-flex gap-2">
+        <form method="post" action="{{ path('app_admin_users_toggle', {id: user.id}) }}">
+            <input type="hidden" name="_token" value="{{ csrf_token('toggle-user' ~ user.id) }}">
+
+            {% if user.isActive %}
+                <button class="btn btn-danger btn-sm">Désactiver</button>
+            {% else %}
+                <button class="btn btn-success btn-sm">Activer</button>
+            {% endif %}
+        </form>
+    </div>
+</td>
+
+                                </tr>
+                            {% else %}
+                                <tr>
+                                    <td colspan="7" class="text-center text-muted">
+                                        Aucun utilisateur trouvé
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+
+                        </table>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

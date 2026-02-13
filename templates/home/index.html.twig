@@ -1,0 +1,24 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil{% endblock %}
+
+{% block body %}
+<h1 class="mb-4">Derniers articles</h1>
+
+<div class="row">
+    {% for post in posts %}
+        <div class="col-md-4 mb-3">
+            <div class="card h-100">
+                <img src="{{ post.picture }}" class="card-img-top" style="height:200px; object-fit:cover;" alt="{{ post.title }}">
+                <div class="card-body">
+                    <h5 class="card-title">{{ post.title }}</h5>
+                    <p class="card-text">{{ post.content|slice(0, 120) ~ '...' }}</p>
+                    <a href="{{ path('app_post_show', {id: post.id}) }}" class="btn btn-primary">Lire</a>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <p>Aucun article pour le moment.</p>
+    {% endfor %}
+</div>
+{% endblock %}

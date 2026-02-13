@@ -1,0 +1,47 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container px-5">
+        <a class="navbar-brand" href="{{ path('app_home') }}">Mini Projet</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarSupportedContent">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_home') }}">Accueil</a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="{{ path('app_admin_dashboard') }}">Gestion</a>
+                </li>
+
+            
+                {% if app.user %}
+                    {# Formulaire de déconnexion invisible #}
+                    <form id="logout-form" action="{{ path('app_logout') }}" method="post" style="display:none;">
+                        <input type="hidden" name="_token" value="{{ csrf_token('logout') }}">
+                    </form>
+
+                    {% if app.user %}
+                        <a href="{{ path('app_profile_edit') }}" class="nav-link">Mon profil</a>
+                    {% endif %}
+
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#"
+                           onclick="event.preventDefault(); document.getElementById('logout-form').submit();">
+                            Déconnexion
+                        </a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_register') }}">Inscription</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

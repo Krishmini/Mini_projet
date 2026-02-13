@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Modifier mon profil{% endblock %}
+
+{% block body %}
+<div class="container py-4">
+
+    <h3 class="fw-bold mb-4">Modifier mon profil</h3>
+{% if app.flashes('success') %}
+    <div class="alert alert-success">
+        {{ 'profile.updated'|trans }}
+    </div>
+{% endif %}
+
+    <div class="card shadow-sm">
+        <div class="card-body">
+
+            {{ form_start(profileForm) }}
+
+            <div class="mb-3">
+                {{ form_label(profileForm.firstName) }}
+                {{ form_widget(profileForm.firstName, {'attr': {'class': 'form-control'}}) }}
+            </div>
+
+            <div class="mb-3">
+                {{ form_label(profileForm.lastName) }}
+                {{ form_widget(profileForm.lastName, {'attr': {'class': 'form-control'}}) }}
+            </div>
+
+            <div class="mb-3">
+                {{ form_label(profileForm.email) }}
+                {{ form_widget(profileForm.email, {'attr': {'class': 'form-control'}}) }}
+            </div>
+
+            <button class="btn btn-primary w-100">Enregistrer</button>
+
+            {{ form_end(profileForm) }}
+
+        </div>
+    </div>
+
+</div>
+{% endblock %}

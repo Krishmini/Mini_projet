@@ -1,0 +1,51 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Inscription{% endblock %}
+
+{% block body %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <br><br><br><br><h1 class="h3 mb-3 font-weight-normal text-center">Créer un compte</h1>
+
+        {% for flash_error in app.flashes('verify_email_error') %}
+            <div class="alert alert-danger" role="alert">{{ flash_error }}</div>
+        {% endfor %}
+
+        {{ form_start(registrationForm) }}
+
+            {# Champ Prénom #}
+            <div class="mb-3">
+                <label for="{{ registrationForm.firstName.vars.id }}" class="form-label">Prénom</label>
+                {{ form_widget(registrationForm.firstName, { attr: { class: 'form-control' } }) }}
+                {{ form_errors(registrationForm.firstName) }}
+            </div>
+
+            {# Champ Nom #}
+            <div class="mb-3">
+                <label for="{{ registrationForm.lastName.vars.id }}" class="form-label">Nom</label>
+                {{ form_widget(registrationForm.lastName, { attr: { class: 'form-control' } }) }}
+                {{ form_errors(registrationForm.lastName) }}
+            </div>
+
+            {# Champ Email #}
+            <div class="mb-3">
+                <label for="{{ registrationForm.email.vars.id }}" class="form-label">Email</label>
+                {{ form_widget(registrationForm.email, { attr: { class: 'form-control' } }) }}
+                {{ form_errors(registrationForm.email) }}
+            </div>
+
+            {# Champ Mot de passe #}
+            <div class="mb-3">
+                <label for="{{ registrationForm.plainPassword.vars.id }}" class="form-label">Mot de passe</label>
+                {{ form_widget(registrationForm.plainPassword, { attr: { class: 'form-control' } }) }}
+                {{ form_errors(registrationForm.plainPassword) }}
+            </div>
+
+            <div class="d-grid gap-2 mt-4">
+                <button type="submit" class="btn btn-primary btn-lg">S'inscrire</button>
+            </div>
+
+        {{ form_end(registrationForm) }}
+    </div>
+</div>
+{% endblock %}
