@@ -2,6 +2,7 @@
 
 namespace App\Security;
 
+use App\Entity\User;
 use Symfony\Component\Security\Core\Exception\CustomUserMessageAccountStatusException;
 use Symfony\Component\Security\Core\User\UserCheckerInterface;
 use Symfony\Component\Security\Core\User\UserInterface;
@@ -10,13 +11,11 @@ class UserChecker implements UserCheckerInterface
 {
     public function checkPreAuth(UserInterface $user): void
     {
-        // Si l'utilisateur est admin, on ne bloque pas
-        if (in_array('ROLE_ADMIN', $user->getRoles())) {
+        if (!$user instanceof User) {
             return;
         }
 
-        // Sinon, on vérifie l'approbation
-        if (!$user->isApproved()) {
+        if (!$user->isActive()) {
             throw new CustomUserMessageAccountStatusException(
                 'Votre compte doit être validé par un administrateur.'
             );
@@ -25,6 +24,6 @@ class UserChecker implements UserCheckerInterface
 
     public function checkPostAuth(UserInterface $user): void
     {
-        // rien ici
+       
     }
 }

@@ -9,6 +9,8 @@ use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
+
 
 class PostType extends AbstractType
 {
@@ -17,13 +19,13 @@ class PostType extends AbstractType
         $builder
             ->add('title')
             ->add('content')
-            ->add('publishedAt')
             ->add('picture')
             ->add('category', EntityType::class, [
                 'class' => Category::class,
                 'choice_label' => 'name',
-                'placeholder' => 'Choisir une catégorie',
             ])
+        
+
 
         ;
     }

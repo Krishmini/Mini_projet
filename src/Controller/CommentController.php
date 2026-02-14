@@ -28,7 +28,7 @@ public function add(Post $post, Request $request, EntityManagerInterface $em): R
     $comment = new Comment();
     $comment->setContent($content);
     $comment->setCreatedAt(new \DateTime());
-    $comment->setStatus('pending'); // en attente de validation
+    $comment->setStatus('pending'); 
     $comment->setUser($this->getUser());
     $comment->setPost($post);
 

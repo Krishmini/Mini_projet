@@ -46,22 +46,7 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     private bool $isVerified = false;
 
     #[ORM\Column(type: 'boolean')]
-private bool $isApproved = false;
-
-public function isApproved(): bool
-{
-    return $this->isApproved;
-}
-
-public function setIsApproved(bool $approved): self
-{
-    $this->isApproved = $approved;
-    return $this;
-}
-
-
-    #[ORM\Column(type: 'boolean')]
-    private bool $isActive = true;
+    private bool $isActive = false;
 
     public function isActive(): bool
     {
@@ -76,7 +61,6 @@ public function setIsApproved(bool $approved): self
     
     public function __construct()
     {
-        // Valeurs par défaut
         $this->createdAt = new \DateTime();
         $this->updatedAt = new \DateTime();
         $this->isVerified = false;

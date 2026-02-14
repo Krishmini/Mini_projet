@@ -80,7 +80,7 @@ public function toggleUser(Request $request, User $user, EntityManagerInterface 
         return $this->redirectToRoute('app_admin_dashboard');
     }
 
-    // Empêcher la désactivation de l’admin principal
+
     if (in_array('ROLE_ADMIN', $user->getRoles())) {
         $this->addFlash('warning', 'Impossible de désactiver un administrateur.');
         return $this->redirectToRoute('app_admin_dashboard');
@@ -102,6 +102,8 @@ public function newPost(Request $request, EntityManagerInterface $em): Response
     $form->handleRequest($request);
 
     if ($form->isSubmitted() && $form->isValid()) {
+        $post->setUser($this->getUser());
+        
         $em->persist($post);
         $em->flush();
 
